@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T12:00:00Z",
+  "coverage": [
+    {
+      "source": "telemetry.example",
+      "covered": false,
+      "detail": "partial query failure; valid sibling items remain available"
+    },
+    {
+      "source": "issue-store.example",
+      "covered": true,
+      "detail": "linked records supplied when present"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "incident-example-001",
+      "title": "Synthetic XID 79 investigation",
+      "fleet": "example-fleet-a",
+      "nodeHint": "example-node-a",
+      "gpuId": "5",
+      "summary": "Synthetic <b>summary</b> used to verify text-only rendering.",
+      "owner": "example-owner",
+      "assignees": ["example-oncall-a", "example-oncall-b"],
+      "coverage": [
+        {
+          "source": "telemetry.example",
+          "covered": true,
+          "detail": "XID, ECC and NVLink queries completed"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "xid",
+          "state": "reported",
+          "value": "79",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "source": "telemetry.example"
+        },
+        {
+          "kind": "nvlink",
+          "state": "reported",
+          "value": "telemetry_active",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "source": "telemetry.example"
+        },
+        {
+          "kind": "ecc",
+          "state": "reported",
+          "value": "0 correctable / 0 uncorrectable",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "source": "telemetry.example"
+        }
+      ],
+      "linkedRecord": {
+        "system": "issue-store",
+        "ticketId": "INC-1001",
+        "state": "in progress",
+        "owner": "example-owner",
+        "url": "https://issues.example/incidents/1001",
+        "notes": [
+          {
+            "author": "example-owner",
+            "body": "Synthetic human note: replacement evidence is being reviewed.",
+            "createdAt": "2026-12-01T06:10:00Z",
+            "systemOwned": false
+          },
+          {
+            "author": "issue-store",
+            "body": "Synthetic system note: incident state changed to in progress.",
+            "createdAt": "2026-12-01T06:05:00Z",
+            "systemOwned": true
+          }
+        ]
+      },
+      "pods": [
+        {
+          "namespace": "example-training",
+          "name": "example-job-abc",
+          "workloadKind": "Deployment",
+          "workloadName": "example-training-job"
+        },
+        {
+          "namespace": "example-inference",
+          "name": "example-stateful-0",
+          "workloadKind": "StatefulSet",
+          "workloadName": "example-inference-set"
+        },
+        {
+          "namespace": "example-monitoring",
+          "name": "example-agent-node-a",
+          "workloadKind": "DaemonSet",
+          "workloadName": "example-node-agent"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "title": "Earlier synthetic observation",
+          "detail": "An earlier synthetic repair recorded no recurrence before this observation.",
+          "observedAt": "2026-11-30T06:00:00Z",
+          "source": "telemetry.example"
+        }
+      ],
+      "links": [
+        {
+          "kind": "runbook",
+          "title": "Synthetic GPU triage runbook",
+          "url": "https://runbooks.example/gpu-triage"
+        },
+        {
+          "kind": "postmortem",
+          "title": "Synthetic earlier incident review",
+          "url": "https://postmortems.example/incident-99"
+        },
+        {
+          "kind": "external_case",
+          "title": "Synthetic repair case",
+          "url": "https://repair-ledger.example/cases/1001"
+        }
+      ]
+    },
+    {
+      "id": "incident-example-002",
+      "title": "Telemetry-only XID 48 with partial source failure",
+      "fleet": "example-fleet-a",
+      "nodeHint": "example-node-b",
+      "gpuId": "2",
+      "summary": "Synthetic incident with no linked record and one failed evidence item.",
+      "coverage": [
+        {
+          "source": "telemetry.example",
+          "covered": false,
+          "detail": "nvlink: query failed"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "xid",
+          "state": "reported",
+          "value": "48",
+          "observedAt": "2026-12-01T06:20:00Z",
+          "source": "telemetry.example"
+        },
+        {
+          "kind": "nvlink",
+          "state": "unknown",
+          "observedAt": "2026-12-01T06:20:00Z",
+          "source": "telemetry.example",
+          "error": "query failed"
+        },
+        {
+          "kind": "ecc",
+          "state": "absent",
+          "observedAt": "2026-12-01T06:20:00Z",
+          "source": "telemetry.example"
+        }
+      ],
+      "pods": [
+        {
+          "namespace": "example-batch",
+          "name": "example-batch-0",
+          "workloadKind": "StatefulSet",
+          "workloadName": "example-batch-set"
+        }
+      ],
+      "relatedEvidence": [],
+      "links": []
+    },
+    {
+      "id": "incident-example-003",
+      "title": "Absent thermal reading and unavailable firmware source",
+      "fleet": "example-fleet-b",
+      "nodeHint": "example-node-c",
+      "gpuId": "0",
+      "summary": "Synthetic boundary example distinguishing absent evidence from source failure.",
+      "coverage": [
+        {
+          "source": "telemetry.example",
+          "covered": false,
+          "detail": "firmware source unavailable"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "temperature",
+          "state": "absent",
+          "observedAt": "2026-11-30T06:00:00Z",
+          "source": "telemetry.example"
+        },
+        {
+          "kind": "firmware",
+          "state": "unknown",
+          "observedAt": "2026-11-30T06:00:00Z",
+          "source": "telemetry.example",
+          "error": "source unavailable"
+        }
+      ],
+      "pods": [
+        {
+          "namespace": "example-monitoring",
+          "name": "example-agent-node-c",
+          "workloadKind": "DaemonSet",
+          "workloadName": "example-node-agent"
+        }
+      ],
+      "relatedEvidence": [],
+      "links": []
+    }
+  ]
+}
