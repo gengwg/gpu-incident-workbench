@@ -3,11 +3,12 @@ import { POD_CAVEAT, incidentMatches, presentEvidence, validateExternalURL } fro
 const byId = (id) => document.getElementById(id)
 const state = { bundle: null, currentId: null }
 
-function node(tag, { className = '', text = '', id = '' } = {}, children = []) {
+function node(tag, { className = '', text = '', id = '', ...attributes } = {}, children = []) {
   const element = document.createElement(tag)
   if (className) element.className = className
   if (text !== '') element.textContent = text
   if (id) element.id = id
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value))
   for (const child of children) element.append(child)
   return element
 }
@@ -202,14 +203,14 @@ function renderDetail(item) {
 
 byId('filters').addEventListener('submit', (event) => { event.preventDefault(); renderCollection() })
 for (const id of ['filter-fleet', 'filter-linked', 'filter-query']) byId(id).addEventListener('input', renderCollection)
-byId('back-to-collection').addEventListener('click', () => {
+function showCollection() {
   byId('detail-view').classList.add('hidden')
   byId('collection-view').classList.remove('hidden')
-})
-byId('show-collection').addEventListener('click', () => {
-  byId('detail-view').classList.add('hidden')
-  byId('collection-view').classList.remove('hidden')
-})
+  byId('incident-detail').removeAttribute('aria-current')
+}
+
+byId('back-to-collection').addEventListener('click', showCollection)
+byId('show-collection').addEventListener('click', showCollection)
 
 async function start() {
   try {
