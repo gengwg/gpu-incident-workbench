@@ -50,7 +50,8 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{
-			"incidents": s.bundle.Incidents, "coverage": s.bundle.Coverage, "asOf": s.now().UTC(),
+			"incidents": s.bundle.Incidents, "coverage": s.bundle.Coverage,
+			"generatedAt": s.bundle.GeneratedAt, "asOf": s.now().UTC(),
 		})
 		return
 	}

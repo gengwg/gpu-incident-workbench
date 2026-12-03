@@ -57,14 +57,15 @@ func TestCollectionAndDetail(t *testing.T) {
 	}
 	assertSecurityHeaders(t, rr)
 	var collection struct {
-		Incidents []incident.Incident `json:"incidents"`
-		Coverage  []incident.Coverage `json:"coverage"`
-		AsOf      time.Time           `json:"asOf"`
+		Incidents   []incident.Incident `json:"incidents"`
+		Coverage    []incident.Coverage `json:"coverage"`
+		GeneratedAt time.Time           `json:"generatedAt"`
+		AsOf        time.Time           `json:"asOf"`
 	}
 	if err := json.Unmarshal(rr.Body.Bytes(), &collection); err != nil {
 		t.Fatal(err)
 	}
-	if len(collection.Incidents) != 3 || len(collection.Coverage) == 0 || !collection.AsOf.Equal(testNow) {
+	if len(collection.Incidents) != 3 || len(collection.Coverage) == 0 || !collection.AsOf.Equal(testNow) || !collection.GeneratedAt.Equal(bundle.GeneratedAt) {
 		t.Fatalf("unexpected collection: %#v", collection)
 	}
 	rr = request(t, handler, http.MethodGet, "/v1/incidents/incident-example-001")

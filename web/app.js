@@ -139,12 +139,16 @@ function renderDetail(item) {
       node('td', { text: presented.error || 'none recorded' }),
     ]))
   }
+  const incidentCoverage = node('div', { className: 'coverage-list' })
+  for (const coverage of item.coverage || []) {
+    incidentCoverage.append(node('p', { className: `coverage-note ${coverage.covered ? 'covered' : 'uncovered'}`, text: `${coverage.source}: ${coverage.covered ? 'covered' : 'not covered'} · ${coverage.detail}` }))
+  }
   const evidenceTable = node('div', { className: 'table-wrap' }, [node('table', {}, [
     node('caption', { className: 'sr-only', text: 'Current evidence with independent item states' }),
     node('thead', {}, [node('tr', {}, [node('th', { scope: 'col', text: 'Kind' }), node('th', { scope: 'col', text: 'Value' }), node('th', { scope: 'col', text: 'Observed' }), node('th', { scope: 'col', text: 'Source' }), node('th', { scope: 'col', text: 'Error' })])]),
     node('tbody', {}, evidenceRows),
   ])])
-  detail.append(section('Current evidence', [evidenceTable]))
+  detail.append(section('Current evidence', [incidentCoverage, evidenceTable]))
 
   const podRows = (item.pods || []).map((pod) => node('tr', {}, [
     node('th', { scope: 'row', text: `${pod.namespace}/${pod.name}` }),
