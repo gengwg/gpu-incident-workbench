@@ -4,6 +4,8 @@ A clean-room, read-only incident-evidence explorer for GPU and neocloud operator
 
 It shows linked and telemetry-only incidents together, preserves valid evidence when one item fails, and makes source coverage explicit. **Missing, failed or uncovered evidence is unknown, never healthy.**
 
+![GPU Incident Workbench collection with linked and telemetry-only incidents](diagrams/workbench-collection.png)
+
 ![Read-only architecture](diagrams/architecture.png)
 
 ## Why
