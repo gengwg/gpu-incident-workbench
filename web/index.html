@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A read-only, evidence-first GPU incident workbench.">
+  <title>GPU Incident Workbench</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">GW</div>
+    <div>
+      <p class="eyebrow">READ-ONLY EVIDENCE</p>
+      <h1>GPU Incident Workbench</h1>
+      <p>See what is known, unknown and uncovered—without guessing.</p>
+    </div>
+    <button id="show-collection" class="button button-quiet" type="button">Incident collection</button>
+  </header>
+  <main id="main" class="main-shell">
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="collection-view" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INCIDENT COLLECTION</p>
+          <h2 id="collection-title">GPU incidents</h2>
+          <p class="muted">Linked records and telemetry-only evidence share one view.</p>
+        </div>
+      </div>
+      <form id="filters" class="filters" aria-label="Filter incidents">
+        <label>Fleet <select id="filter-fleet"><option value="">All fleets</option></select></label>
+        <label>Record <select id="filter-linked"><option value="all">Linked and telemetry-only</option><option value="linked">Linked only</option><option value="telemetry">Telemetry-only</option></select></label>
+        <label>Search <input id="filter-query" type="search" placeholder="Node, GPU, title or evidence"></label>
+      </form>
+      <section id="coverage" aria-labelledby="coverage-title"><h2 id="coverage-title">Source coverage</h2><div id="coverage-list"></div></section>
+      <p id="collection-summary" class="muted"></p>
+      <div id="incident-cards" class="incident-grid"></div>
+    </section>
+    <section id="detail-view" class="hidden" aria-labelledby="incident-title">
+      <button id="back-to-collection" class="button button-quiet" type="button">← Back to collection</button>
+      <article id="incident-detail"></article>
+    </section>
+  </main>
+  <footer>Local demonstration · Read-only · Synthetic data · No external synchronization</footer>
+</body>
+</html>
