@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">GPU Incident Workbench read-only architecture</title>
+  <desc id="description">A validated JSON bundle feeds an in-memory Go read-only API and a dependency-free static browser UI. No external systems are called.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#175cd3"/></marker>
+    <style>
+      .title { font: 700 42px system-ui, sans-serif; fill: #14213d; }
+      .subtitle { font: 22px system-ui, sans-serif; fill: #56627a; }
+      .box-title { font: 700 26px system-ui, sans-serif; fill: #172033; }
+      .box-copy { font: 19px system-ui, sans-serif; fill: #56627a; }
+      .label { font: 600 17px system-ui, sans-serif; fill: #175cd3; }
+      .note-title { font: 700 22px system-ui, sans-serif; fill: #172033; }
+      .note-copy { font: 18px system-ui, sans-serif; fill: #56627a; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f4f6fa"/>
+  <text x="70" y="90" class="title">Evidence in. Nothing mutated.</text>
+  <text x="70" y="132" class="subtitle">A small read-only path from validated input to operator review</text>
+
+  <rect x="65" y="255" width="270" height="210" rx="20" fill="#fff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="65" y="255" width="270" height="10" rx="5" fill="#38bdf8"/>
+  <text x="95" y="313" class="box-title">JSON bundle</text>
+  <text x="95" y="355" class="box-copy">Versioned input</text>
+  <text x="95" y="390" class="box-copy">Synthetic examples</text>
+  <text x="95" y="425" class="box-copy">No provider credentials</text>
+
+  <rect x="405" y="255" width="270" height="210" rx="20" fill="#fff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="405" y="255" width="270" height="10" rx="5" fill="#7a5af8"/>
+  <text x="435" y="313" class="box-title">Validation</text>
+  <text x="435" y="355" class="box-copy">Identity and timestamps</text>
+  <text x="435" y="390" class="box-copy">States and safe links</text>
+  <text x="435" y="425" class="box-copy">Bounded before startup</text>
+
+  <rect x="745" y="255" width="270" height="210" rx="20" fill="#fff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="745" y="255" width="270" height="10" rx="5" fill="#f79009"/>
+  <text x="775" y="313" class="box-title">Go API</text>
+  <text x="775" y="355" class="box-copy">In-memory bundle</text>
+  <text x="775" y="390" class="box-copy">GET only · loopback</text>
+  <text x="775" y="425" class="box-copy">404 / 405 JSON errors</text>
+
+  <rect x="1085" y="255" width="290" height="210" rx="20" fill="#fff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="1085" y="255" width="290" height="10" rx="5" fill="#12b76a"/>
+  <text x="1115" y="313" class="box-title">Static web UI</text>
+  <text x="1115" y="355" class="box-copy">HTML · CSS · JS modules</text>
+  <text x="1115" y="390" class="box-copy">Text-only evidence</text>
+  <text x="1115" y="425" class="box-copy">No action controls</text>
+
+  <line x1="335" y1="360" x2="395" y2="360" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="675" y1="360" x2="735" y2="360" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1015" y1="360" x2="1075" y2="360" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="672" y="335" class="label">GET</text>
+
+  <rect x="185" y="585" width="490" height="170" rx="18" fill="#eaf8f0" stroke="#75b798" stroke-width="2"/>
+  <text x="220" y="635" class="note-title">Partial evidence stays visible</text>
+  <text x="220" y="677" class="note-copy">Coverage and errors qualify each item.</text>
+  <text x="220" y="712" class="note-copy">Unknown never becomes healthy.</text>
+
+  <rect x="765" y="585" width="490" height="170" rx="18" fill="#fff5dc" stroke="#e7b85e" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="800" y="635" class="note-title">External systems stay outside</text>
+  <text x="800" y="677" class="note-copy">No Kubernetes, Prometheus or ticket writes.</text>
+  <text x="800" y="712" class="note-copy">No synchronization or background workers.</text>
+
+  <text x="70" y="835" class="note-copy">Original clean-room diagram · no vendor branding or production topology</text>
+</svg>

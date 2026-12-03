@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">Evidence states and per-item failure isolation</title>
+  <desc id="description">Reported values, absent evidence and unknown evidence are distinct. A failed NVLink item does not hide a valid XID item.</desc>
+  <defs>
+    <style>
+      .title { font: 700 42px system-ui, sans-serif; fill: #14213d; }
+      .subtitle { font: 22px system-ui, sans-serif; fill: #56627a; }
+      .state { font: 700 29px system-ui, sans-serif; fill: #172033; }
+      .copy { font: 19px system-ui, sans-serif; fill: #56627a; }
+      .example-title { font: 700 23px system-ui, sans-serif; fill: #172033; }
+      .example { font: 20px system-ui, sans-serif; fill: #172033; }
+      .small { font: 17px system-ui, sans-serif; fill: #56627a; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f4f6fa"/>
+  <text x="70" y="90" class="title">Report the evidence. Keep the uncertainty.</text>
+  <text x="70" y="132" class="subtitle">Three explicit states; no inferred health score</text>
+
+  <rect x="70" y="215" width="390" height="245" rx="20" fill="#eaf8f0" stroke="#75b798" stroke-width="2"/>
+  <text x="105" y="280" class="state">reported</text>
+  <text x="105" y="330" class="copy">A raw value is present.</text>
+  <text x="105" y="370" class="copy">No error is attached.</text>
+  <text x="105" y="410" class="copy">Example: XID 48</text>
+
+  <rect x="525" y="215" width="390" height="245" rx="20" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+  <text x="560" y="280" class="state">absent</text>
+  <text x="560" y="330" class="copy">No value was supplied.</text>
+  <text x="560" y="370" class="copy">No source failure is claimed.</text>
+  <text x="560" y="410" class="copy">Example: ECC not recorded</text>
+
+  <rect x="980" y="215" width="390" height="245" rx="20" fill="#fff5dc" stroke="#e7b85e" stroke-width="2"/>
+  <text x="1015" y="280" class="state">unknown</text>
+  <text x="1015" y="330" class="copy">The value cannot be established.</text>
+  <text x="1015" y="370" class="copy">An error explains why.</text>
+  <text x="1015" y="410" class="copy">Example: NVLink query failed</text>
+
+  <rect x="160" y="555" width="1120" height="210" rx="20" fill="#ffffff" stroke="#175cd3" stroke-width="2"/>
+  <text x="200" y="610" class="example-title">One failed item does not erase its siblings</text>
+  <text x="200" y="665" class="example">XID: 48 · observed 06:20 · telemetry.example</text>
+  <text x="200" y="710" class="example">NVLink: unknown · query failed</text>
+  <text x="200" y="748" class="small">The valid XID remains visible. Only NVLink is unknown.</text>
+
+  <text x="70" y="840" class="small">Absent is not unknown. Neither state means healthy. Coverage is shown independently for every incident.</text>
+</svg>
